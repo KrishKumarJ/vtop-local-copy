@@ -1,0 +1,21 @@
+{
+  "_note": "Receipt storage. Key = receipt number as shown in the Receipts table. pdf = original unedited PDF in this folder. data = the values printed on that PDF (copy them exactly from the PDF, nothing else).",
+  "93338": {
+    "pdf": "93338.pdf",
+    "data": {
+      "number": "79914",
+      "date": "02-Dec-2026",
+      "name": "J KRISH KUMAR",
+      "appNo": "2024020762/24BEL1040",
+      "payYear": "3",
+      "campus": "CHENNAI",
+      "program": "BTECH-Electrical and Computer Science Engineering",
+      "gst": "33AAATN0569M2ZD",
+      "items": [["1", "A/C Gymnasium 05 PM TO 06 PM", "5,508.00"]],
+      "tax": [["1", "CGST", "496.00"], ["2", "SGST", "496.00"]],
+      "total": "6,500.00",
+      "words": "Rupees Six Thousand Five Hundred only",
+      "payment": {"mode": "Online Payment", "bank": "-", "txn": "20260707210380000281194565398983411-2600112595", "amount": "6,500.00"}
+    }
+  }
+}

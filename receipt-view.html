@@ -256,14 +256,13 @@ document.addEventListener('click',e=>{
   if(!el||el.getAttribute('aria-label')==='Print')return;
   const to=el.getAttribute('href');if(to&&to!=='#')return;
   e.preventDefault();
-  toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),1800);
 });
 </script>
 <script>
 (function(){
   var no=new URLSearchParams(location.search).get('r'),rv=document.getElementById('rv');
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  fetch('receipts/manifest.json').then(function(r){return r.json()}).then(function(m){
+  fetch('receipts/manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
     var e=m[no];
     if(!e||!e.data){rv.innerHTML='<p class="nopdf">No receipt stored for this entry.</p>';return}
     var d=e.data,p=d.payment;
@@ -291,7 +290,7 @@ document.addEventListener('click',e=>{
     '<tr><th>Payment Mode</th><th>Bank Name</th><th>DD No/Online Transaction Id.</th><th class="r">Amount</th></tr>'+
     '<tr><td>'+esc(p.mode)+'</td><td>'+esc(p.bank)+'</td><td>'+esc(p.txn)+'</td><td class="r">'+esc(p.amount)+'</td></tr></table>'+
     '<div class="foot"><span></span><span>Signature</span></div>'+
-    '<a class="printbtn" id="print" href="receipts/'+encodeURIComponent(e.pdf)+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-print"/></svg>Print Receipt</a>';
+    '<a class="printbtn" id="print" '+(e.pdf?'href="receipts/'+encodeURIComponent(e.pdf)+'" target="_blank" rel="noopener"':'href="#" onclick="window.print();return false"')+'><svg class="ic"><use href="#i-print"/></svg>Print Receipt</a>';
   }).catch(function(){rv.innerHTML='<p class="nopdf">Open this page through the local server.</p>'});
 })();
 </script>

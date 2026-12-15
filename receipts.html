@@ -246,12 +246,11 @@ document.addEventListener('click',e=>{
   if(!el||el.getAttribute('aria-label')==='Print')return;
   const to=el.getAttribute('href');if(to&&to!=='#')return;
   e.preventDefault();
-  toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),1800);
 });
 </script>
 <script>
 /* Receipt storage: receipts/manifest.json maps receipt number -> stored PDF (original, unedited). */
-fetch('receipts/manifest.json').then(function(r){return r.json()}).then(function(m){
+fetch('receipts/manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
   document.querySelectorAll('.rt tbody tr').forEach(function(tr){
     var no=tr.cells[0].textContent.trim(),b=tr.querySelector('.view');
     if(!m[no]||!b)return;
